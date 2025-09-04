@@ -17,12 +17,12 @@ def load_config():
     global config
     config = {}
     # MongoDB
-    config["MONGO_USER"] = os.getenv("MONGO_USER", "panda")
-    config["MONGO_PASSWORD"] = os.getenv("MONGO_PASSWORD", "panda")
+    config["MONGO_USER"] = os.getenv("MONGO_USER", "")
+    config["MONGO_PASSWORD"] = os.getenv("MONGO_PASSWORD", "")
     config["MONGO_URI"] = os.getenv("MONGO_URI", "127.0.0.1:27017")
     config["MONGO_AUTH_DB"] = os.getenv("MONGO_AUTH_DB", "admin")
     config["MONGO_DB"] = os.getenv("MONGO_DB", "panda")
-    config["MONGO_TYPE"] = os.getenv("MONGO_TYPE", "replica_set")
+    config["MONGO_TYPE"] = os.getenv("MONGO_TYPE", "single")
     config["MONGO_REPLICA_SET"] = os.getenv("MONGO_REPLICA_SET", "rs0")
 
     # 日志配置 Logging

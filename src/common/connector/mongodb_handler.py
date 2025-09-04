@@ -19,30 +19,56 @@ class DatabaseHandler:
             encoded_password = urllib.parse.quote_plus(config["MONGO_PASSWORD"])
 
             # 构建连接字符串
-            MONGO_URI = f'mongodb://{config["MONGO_USER"]}:{encoded_password}@{config["MONGO_URI"]}/{config["MONGO_AUTH_DB"]}'
+            if config["MONGO_USER"] and config["MONGO_PASSWORD"]:
+                MONGO_URI = f'mongodb://{config["MONGO_USER"]}:{encoded_password}@{config["MONGO_URI"]}/{config["MONGO_AUTH_DB"]}'
+            else:
+                MONGO_URI = f'mongodb://{config["MONGO_URI"]}'
             if (config['MONGO_TYPE']=='single'):
-                self.mongo_client = pymongo.MongoClient(
-                    MONGO_URI,
-                    readPreference='secondaryPreferred',  # 优先从从节点读取
-                    w='majority',  # 写入确认级别
-                    retryWrites=True,  # 自动重试写操作
-                    socketTimeoutMS=30000,  # 套接字超时时间
-                    connectTimeoutMS=20000,  # 连接超时时间
-                    serverSelectionTimeoutMS=30000,  # 服务器选择超时时间
-                    authSource=config["MONGO_AUTH_DB"],  # 明确指定认证数据库
-                )
+                if config["MONGO_USER"] and config["MONGO_PASSWORD"]:
+                    self.mongo_client = pymongo.MongoClient(
+                        MONGO_URI,
+                        readPreference='secondaryPreferred',  # 优先从从节点读取
+                        w='majority',  # 写入确认级别
+                        retryWrites=True,  # 自动重试写操作
+                        socketTimeoutMS=30000,  # 套接字超时时间
+                        connectTimeoutMS=20000,  # 连接超时时间
+                        serverSelectionTimeoutMS=30000,  # 服务器选择超时时间
+                        authSource=config["MONGO_AUTH_DB"],  # 明确指定认证数据库
+                    )
+                else:
+                    self.mongo_client = pymongo.MongoClient(
+                        MONGO_URI,
+                        readPreference='secondaryPreferred',  # 优先从从节点读取
+                        w='majority',  # 写入确认级别
+                        retryWrites=True,  # 自动重试写操作
+                        socketTimeoutMS=30000,  # 套接字超时时间
+                        connectTimeoutMS=20000,  # 连接超时时间
+                        serverSelectionTimeoutMS=30000,  # 服务器选择超时时间
+                    )
             elif (config['MONGO_TYPE']=='replica_set'):
-                MONGO_URI += f'?replicaSet={config["MONGO_REPLICA_SET"]}'
-                self.mongo_client = pymongo.MongoClient(
-                    MONGO_URI,
-                    readPreference='secondaryPreferred',  # 优先从从节点读取
-                    w='majority',  # 写入确认级别
-                    retryWrites=True,  # 自动重试写操作
-                    socketTimeoutMS=30000,  # 套接字超时时间
-                    connectTimeoutMS=20000,  # 连接超时时间
-                    serverSelectionTimeoutMS=30000,  # 服务器选择超时时间
-                    authSource=config["MONGO_AUTH_DB"],  # 明确指定认证数据库
-                )
+                if config["MONGO_USER"] and config["MONGO_PASSWORD"]:
+                    MONGO_URI += f'?replicaSet={config["MONGO_REPLICA_SET"]}'
+                    self.mongo_client = pymongo.MongoClient(
+                        MONGO_URI,
+                        readPreference='secondaryPreferred',  # 优先从从节点读取
+                        w='majority',  # 写入确认级别
+                        retryWrites=True,  # 自动重试写操作
+                        socketTimeoutMS=30000,  # 套接字超时时间
+                        connectTimeoutMS=20000,  # 连接超时时间
+                        serverSelectionTimeoutMS=30000,  # 服务器选择超时时间
+                        authSource=config["MONGO_AUTH_DB"],  # 明确指定认证数据库
+                    )
+                else:
+                    MONGO_URI = f'mongodb://{config["MONGO_URI"]}?replicaSet={config["MONGO_REPLICA_SET"]}'
+                    self.mongo_client = pymongo.MongoClient(
+                        MONGO_URI,
+                        readPreference='secondaryPreferred',  # 优先从从节点读取
+                        w='majority',  # 写入确认级别
+                        retryWrites=True,  # 自动重试写操作
+                        socketTimeoutMS=30000,  # 套接字超时时间
+                        connectTimeoutMS=20000,  # 连接超时时间
+                        serverSelectionTimeoutMS=30000,  # 服务器选择超时时间
+                    )
 
             # 打印连接字符串，但隐藏密码
             masked_uri = MONGO_URI

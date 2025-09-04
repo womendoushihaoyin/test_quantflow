@@ -51,7 +51,7 @@ class MongoDB:
         try:
             cls.client = AsyncIOMotorClient(MONGO_URI, **client_kwargs)
             cls.db = cls.client.get_database(DATABASE_NAME)
-            await asyncio.wait_for(cls.db.command("ping"), timeout=3)
+            await asyncio.wait_for(cls.db.command("ping"), timeout=10)
         except Exception as e:
             raise Exception(f"MongoDB Connection Error: {e}")
         return cls.db

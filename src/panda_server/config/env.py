@@ -12,12 +12,12 @@ LOG_FORMAT = os.getenv("LOG_FORMAT", "plain")  # plain, json
 LOG_CONSOLE_ANSI = os.getenv("LOG_CONSOLE_ANSI", "true")
 
 # MongoDB 连接配置,其次默认从配置文件中加载
-MONGO_URI = os.getenv("MONGO_URI", "localhost:27017")
+MONGO_URI = os.getenv("MONGO_URI", "127.0.0.1:27017")
 DATABASE_NAME = os.getenv("DATABASE_NAME", "panda")
-MONGO_USER = os.getenv("MONGO_USER", "panda")
-MONGO_PASSWORD = os.getenv("MONGO_PASSWORD", "panda")
+MONGO_USER = os.getenv("MONGO_USER", "")
+MONGO_PASSWORD = os.getenv("MONGO_PASSWORD", "")
 MONGO_AUTH_DB = os.getenv("MONGO_AUTH_DB", "admin")
-MONGO_TYPE = os.getenv("MONGO_TYPE", "replica_set")  # 'single' 或 'replica_set'
+MONGO_TYPE = os.getenv("MONGO_TYPE", "single")  # 'single' 或 'replica_set'
 MONGO_REPLICA_SET = os.getenv("MONGO_REPLICA_SET", "rs0")
 
 
